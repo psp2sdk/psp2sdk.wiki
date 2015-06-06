@@ -1,7 +1,7 @@
-To aid in maintaining consistency across all of the commited code & future applications with regards to formatting, naming, logic structure, and internal documentation style, the following guidelines should be adhered to when contributing or modifying any code. 
+To aid in maintaining consistency across all of the committed code & future applications with regards to formatting, naming, logic structure, and internal documentation style, the following guidelines should be adhered to when contributing or modifying any code. 
 
 The [Linux kernel coding style](http://www.kernel.org/doc/Documentation/CodingStyle) has been used as a base for these guidelines.
-Please feel free to make edits or flag items for discussion - this document is is no way whole or complete.
+Please feel free to make edits or flag items for discussion - this document is in no way whole or complete.
 
 ## Layout and Formatting
 
