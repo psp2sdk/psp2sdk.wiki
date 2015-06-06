@@ -8,8 +8,9 @@ Please feel free to make edits or flag items for discussion - this document is i
 ### Tab Stops
 Tab stops should be set at 8 characters. Tab stops should use the tab character. Do not use spaces.
 The argument for this is two fold:
-1) If your functions logic is nested so far that it is a problem, your code is a problem and you should tackle it differently.
-2) After many hours of looking over your code large indentations make it a lot easier to read and will be greatly appreciated.
+
+1. If your functions logic is nested so far that it is a problem, your code is a problem and you should tackle it differently.
+2. After many hours of looking over your code large indentations make it a lot easier to read and will be greatly appreciated.
 
 ### Column Width
 Column width / max line length is to be set to 80 characters/columns.
@@ -186,7 +187,7 @@ In source files, separate functions with one blank line.  If the function is exp
 	}
 	EXPORT_SYMBOL(system_is_up);
 
-In function prototypes, include parameter names with their data types. Although this is not required by the C language, it is preferred in Linux because it is a simple way to add valuable information for the reader.
+In function prototypes, include parameter names with their data types. Although this is not required by the C language, it is preferred in this project because it is a simple way to add valuable information for the reader.
 
 ## Centralized Exiting of Functions
 Albeit deprecated by some people, the equivalent of the goto statement is used frequently by compilers in form of the unconditional jump instruction.
@@ -198,10 +199,11 @@ Avoid using GW-BASIC names like "err1:" and "err2:".  Also don't name them after
 
 The rationale for using gotos is:
 
-1) Unconditional statements are easier to understand and follow.
-2) Nesting is reduced.
-3) Errors by not updating individual exit points when making modifications are prevented.
-4) Saves the compiler work to optimize redundant code away. ;)
+1. Unconditional statements are easier to understand and follow
+2. Nesting is reduced
+3. Errors by not updating individual exit points when making modifications are prevented
+4. Saves the compiler work to optimize redundant code away ;)
+
 
 	int fun(int a)
 	{
