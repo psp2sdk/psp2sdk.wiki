@@ -1,6 +1,6 @@
 To aid in maintaining consistency across all of the committed code & future applications with regards to formatting, naming, logic structure, and internal documentation style, the following guidelines should be adhered to when contributing or modifying any code. 
 
-The [Linux kernel coding style](http://www.kernel.org/doc/Documentation/CodingStyle) has been used as a base for these guidelines.
+The [Linux kernel coding style](http://www.kernel.org/doc/Documentation/CodingStyle) has been used as a base for these guidelines. However, there are a few differences.
 Please feel free to make edits or flag items for discussion - this document is in no way whole or complete.
 
 ## Layout and Formatting
@@ -257,6 +257,8 @@ To save space you can put a comment on one line:
 
 	// This comment takes up only one line.
 
+Although it is prohibited in Linux kernel coding style, this project use it because this doesn't care
+about compatibility with C89.
 
 ## Inline assembly
 
