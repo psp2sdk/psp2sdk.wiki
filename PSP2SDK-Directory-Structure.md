@@ -31,7 +31,7 @@ devkitPro $DEVKITPRO
              |  |-psp2.x                 use the SDK.
              |  |-crt0.o             3. Can contain files which has names
              |  |-libc.a                same with shared files.
-             |  |-libSceLibc.a          (e.g.) libc which has PSP2-specific code
+             |  |-libc_stub.a          (e.g.) libc which has PSP2-specific code
              |  ...
              |-include
              |  |
