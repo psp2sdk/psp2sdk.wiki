@@ -11,3 +11,5 @@
 
 ##External Links
 [173210/psp2sdk - Travis CI](https://travis-ci.org/173210/psp2sdk/)
+
+[Nightly builds on wololo.net](http://wololo.net/psp2sdk/)
