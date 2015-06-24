@@ -23,11 +23,6 @@ cd psp2sdk
 ###2. Run autogen.sh.
 It'll provide Makefiles necessary to compile and install PSP2SDK. You can specify the installation destination with `--prefix` option.
 ```shell-session
-./autogen.sh --prefix=$(DEVKITARM)/psp2
-```
-
-With zsh:
-```shell-session
 ./autogen.sh --prefix=$DEVKITARM/psp2
 ```
 
