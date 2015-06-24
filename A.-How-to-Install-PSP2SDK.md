@@ -28,7 +28,7 @@ It'll provide Makefiles necessary to compile and install PSP2SDK. You can specif
 
 ###3. Run `make`
 Use -j option to shorten the time to compile. It enables compilation of several files in the same time.
-I use twice the number of the CPU's virtual threads. For example, my CPU has 2 cores and 4 threads with Hyper-Threading. So there are 4 virtual threads.
+I use twice the number of the CPU's virtual threads. For example, my CPU has 2 cores and 4 threads with Hyper-Threading. So there are 8 virtual threads.
 ```shell-session
 make -C src install -j8
 make -C tools install -j8
