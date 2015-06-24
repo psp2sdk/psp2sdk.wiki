@@ -26,6 +26,11 @@ It'll provide Makefiles necessary to compile and install PSP2SDK. You can specif
 ./autogen.sh --prefix=$(DEVKITARM)/psp2
 ```
 
+With zsh:
+```shell-session
+./autogen.sh --prefix=$DEVKITARM/psp2
+```
+
 ###3. Run `make`
 Use -j option to shorten the time to compile. It enables compilation of several files in the same time.
 I use twice the number of the CPU's virtual threads. For example, my CPU has 2 cores and 4 threads with Hyper-Threading. So there are 8 virtual threads.
