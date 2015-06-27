@@ -34,7 +34,7 @@ make -C src install -j8
 make -C tools install -j8
 ```
 
-###4. Move the spec file to an appropriate place.
+###4. Move the spec file to an appropriate place. [OUTDATED]
 Move psp2.specs from the installed directory to a place where GCC can search for it. For example, if you are
 using devkitARM, move it to `$(DEVKITARM)/arm-none-eabi/lib`
 
