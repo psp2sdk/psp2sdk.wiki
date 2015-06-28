@@ -16,7 +16,7 @@ Those tools are useful even for developing other types of software.
 ###1. Download the source code.
 You can download easily with Git.
 ```shell-session
-git clone git://github.com/173210/psp2sdk
+git clone git://github.com/psp2dev/psp2sdk
 git clone git://github.com/psp2dev/psp2lib
 ```
 
@@ -82,7 +82,7 @@ It should be extracted to the place where multilibs for GNU toolchain are instal
 It's `C:\devkitPro\devkitARM\arm-none-eabi\lib\psp2` for devkitARM.
 
 ###5. Download `psp2.specs.in`
-Download `psp2.specs.in` from [here](https://github.com/173210/psp2sdk/blob/master/src/start/psp2.specs.in).
+Download `psp2.specs.in` from [here](https://github.com/psp2dev/psp2sdk/blob/master/src/start/psp2.specs.in).
 
 ###6. Replace `@prefix@` in `psp2.specs.in`. and save it as `psp2.specs` in an appropriate directory.
 Open `psp2.specs.in` with a text editor. Programmers Notepad in devkitPro may be useful.
