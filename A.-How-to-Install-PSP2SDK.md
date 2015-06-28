@@ -13,65 +13,91 @@ Git, GNU toolchain for PC / ARM, GNU make, GNU autotools, and (if you compile do
 Those tools are useful even for developing other types of software.
 
 ##Procedure
-###1. Download the source code and move to the directory.
+###1. Download the source code.
 You can download easily with Git.
 ```shell-session
 git clone git://github.com/173210/psp2sdk
-cd psp2sdk
+git clone git://github.com/psp2dev/psp2lib
 ```
 
-###2. Run autogen.sh.
+###2. Run autogen.sh for PSP2SDK
 It'll provide Makefiles necessary to compile and install PSP2SDK. You can specify the installation destination with `--prefix` option.
 ```shell-session
+cd psp2sdk
 ./autogen.sh --prefix=$DEVKITARM/psp2
 ```
 
-###3. Run `make`
+###3. Run `make` for PSP2SDK
 Use -j option to shorten the time to compile. It enables compilation of several files in the same time.
 I use twice the number of the CPU's virtual threads. For example, my CPU has 2 cores and 4 threads with Hyper-Threading. So there are 8 virtual threads.
 ```shell-session
 make -C src install -j8
 make -C tools install -j8
+cd ..
 ```
 
-###4. Move the spec file to an appropriate place. [OUTDATED]
-Move psp2.specs from the installed directory to a place where GCC can search for it. For example, if you are
-using devkitARM, move it to `$(DEVKITARM)/arm-none-eabi/lib`
+###4. Run autogen.sh for PSP2LIB
+Specify the directory where header files are installed for `--with-headers`.
+Specify the directory where GNU toolchain is installed for `--prefix`. (It will install libraries to `$prefix/arm-none-eabi/lib/psp2`)
+```shell-session
+cd psp2lib
+./autogen.sh --with-headers=$DEVKITARM/psp2/include --prefix=$DEVKITARM
+```
 
-###5. Set PATH environment variable
+###5. Run compile.sh for PSP2LIB
+```shell-session
+./compile.sh -j8
+```
+
+###6. Run install.sh for PSP2LIB
+```shell-session
+./install.sh
+```
+
+###7. Move the spec file to an appropriate place.
+Move psp2.specs from the src/start to a place where GCC can search for it. For example, if you are
+using devkitARM, move it to `$DEVKITARM/arm-none-eabi/lib`
+
+###8. Set PATH environment variable
 Set PATH environment variable to enable the shell to find GNU toolchain and PSP2SDK toolchain.
 ```shell-session
-export PATH=$PATH:$(DEVKITARM)/bin:$(DEVKITARM)/psp2/bin
+export PATH=$PATH:$DEVKITARM/bin:$DEVKITARM/psp2/bin
 ```
 
 #Install nightly builds
 If you are using devkitARM on Windows, this may be easier. Download, extract, input path. That's what you should do. However, currently builds for i686 and for OSX are not provided.
 
 ##Procedure
-###1. Download a nightly build.
+###1. Download a nightly build of PSP2SDK.
 You can download from [wololo.net](http://wololo.net/psp2sdk/?C=M;O=D) Choose `mingw32` if you are using Windows.
 
-###2. Extract the package.
+###2. Extract the package of PSP2SDK.
 I extracted it to C:\devkitPro\devkitARM\psp2
 
-###3. Move psp2.specs to an appropriate place.
-Move psp2.specs from the installed directory to a place where GCC search for it. For example, if you are
-using devkitARM, move it to `C:\devkitPro\devkitARM\arm-none-eabi\lib`
+###3. Download a nightly build of PSP2LIB.
+You can download from the same place. The build is independent of host architecture.
 
-###4. Replace the path in psp2.specs.
-Open psp2.specs with a text editor. Programmers Notepad in devkitPro may be useful.
+###4. Extract the package of PSP2LIB.
+It should be extracted to the place where multilibs for GNU toolchain are installed.
+It's `C:\devkitPro\devkitARM\arm-none-eabi\lib\psp2` for devkitARM.
+
+###5. Download `psp2.specs.in`
+Download `psp2.specs.in` from [here](https://github.com/173210/psp2sdk/blob/master/src/start/psp2.specs.in).
+
+###6. Replace `@prefix@` in `psp2.specs.in`. and save it as `psp2.specs` in an appropriate directory.
+Open `psp2.specs.in` with a text editor. Programmers Notepad in devkitPro may be useful.
 You'll find these lines.
 ```
 *path:
-/home/travis/build/173210/psp2sdk/out
+@prefix@
 ```
-Replace the path like this. (use \\ instead of \\\\)
+Replace @prefix like this. (use \\ instead of \\\\)
 ```
 *path:
 C:\\devkitPro\\devkitARM\\psp2
 ```
 
-###5. Set PATH environment variable
+###7. Set PATH environment variable
 Set PATH environment variable to enable shell to find GNU toolchain and PSP2SDK toolchain.
 ```
 set PATH=%PATH%;C:\devkitPro\devkitARM\bin;C:\devkitPro\devkitARM\psp2\bin
