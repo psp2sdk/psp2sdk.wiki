@@ -17,7 +17,7 @@ Those tools are useful even for developing other types of software.
 You can download easily with Git.
 ```shell-session
 git clone git://github.com/psp2dev/psp2sdk
-git clone git://github.com/psp2dev/psp2lib
+git clone --recursive git://github.com/psp2dev/psp2lib
 ```
 
 ###2. Run autogen.sh for PSP2SDK
