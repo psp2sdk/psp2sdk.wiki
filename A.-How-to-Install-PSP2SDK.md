@@ -35,8 +35,11 @@ make -C src install -j8
 make -C tools install -j8
 cd ..
 ```
+###4. Move the spec file to an appropriate place.
+Move psp2.specs from the src/start to a place where GCC can search for it. For example, if you are
+using devkitARM, move it to `$DEVKITARM/arm-none-eabi/lib`
 
-###4. Run autogen.sh for PSP2LIB
+###5. Run autogen.sh for PSP2LIB
 Specify the directory where header files are installed for `--with-headers`.
 Specify the directory where GNU toolchain is installed for `--prefix`. (It will install libraries to `$prefix/arm-none-eabi/lib/psp2`)
 ```shell-session
@@ -44,20 +47,15 @@ cd psp2lib
 ./autogen.sh --with-headers=$DEVKITARM/psp2/include --prefix=$DEVKITARM
 ```
 
-###5. Run compile.sh for PSP2LIB
+###6. Run compile.sh for PSP2LIB
 ```shell-session
 ./compile.sh -j8
 ```
 
-###6. Run install.sh for PSP2LIB
+###7. Run install.sh for PSP2LIB
 ```shell-session
 ./install.sh
 ```
-
-###7. Move the spec file to an appropriate place.
-Move psp2.specs from the src/start to a place where GCC can search for it. For example, if you are
-using devkitARM, move it to `$DEVKITARM/arm-none-eabi/lib`
-
 ###8. Set PATH environment variable
 Set PATH environment variable to enable the shell to find GNU toolchain and PSP2SDK toolchain.
 ```shell-session
