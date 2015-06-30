@@ -62,6 +62,14 @@ Set PATH environment variable to enable the shell to find GNU toolchain and PSP2
 export PATH=$PATH:$DEVKITARM/bin:$DEVKITARM/psp2/bin
 ```
 
+##Install via cmake branch [in construction]
+
+```shell-session
+cd src && mkdir build && cd build
+cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchain-arm-none-eabi-psp2.cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/psp2sdk
+sudo make install -j8
+```
+
 #Install nightly builds
 If you are using devkitARM on Windows, this may be easier. Download, extract, input path. That's what you should do. However, currently builds for i686 and for OSX are not provided.
 
