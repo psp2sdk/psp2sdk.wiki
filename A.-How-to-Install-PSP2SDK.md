@@ -9,54 +9,34 @@ the package. For example, [Travis CI](https://travis-ci.org/), which provides ni
 If you have Linux (or maybe other UNIX-like OS like OSX) or you have an environment to develop open source
 software for PC, this is the easiest way. PSP2SDK is designed to make it easy to compile and install.
 ##Requirements
-Git, GNU toolchain for PC / ARM, GNU make, GNU autotools, and (if you compile documents) doxygen.
+Google repo, GNU toolchain for PC / ARM, GNU make, GNU autotools, and (if you compile documents) doxygen.
 Those tools are useful even for developing other types of software.
 
 ##Procedure
 ###1. Download the source code.
-You can download easily with Git.
+You can download easily with Google repo.
 ```shell-session
-git clone git://github.com/psp2dev/psp2sdk
-git clone --recursive git://github.com/psp2dev/psp2lib
-```
-
-###2. Run autogen.sh for PSP2SDK
-It'll provide Makefiles necessary to compile and install PSP2SDK. You can specify the installation destination with `--prefix` option.
-```shell-session
+mkdir psp2sdk
 cd psp2sdk
-./autogen.sh --prefix=$DEVKITARM/psp2
+repo init -u https://github.com/psp2dev/manifest.git
+repo sync
 ```
 
-###3. Run `make` for PSP2SDK
-Use -j option to shorten the time to compile. It enables compilation of several files in the same time.
+###3. Run `make`
+Use `-j` option to shorten the time to compile. It enables compilation of several files in the same time.
 I use twice the number of the CPU's virtual threads. For example, my CPU has 2 cores and 4 threads with Hyper-Threading. So there are 8 virtual threads.
-```shell-session
-make -C src install -j8
-make -C tools install -j8
-cd ..
-```
-###4. Move the spec file to an appropriate place.
-Move psp2.specs from the src/start to a place where GCC can search for it. For example, if you are
-using devkitARM, move it to `$DEVKITARM/arm-none-eabi/lib`
 
-###5. Run autogen.sh for PSP2LIB
-Specify the directory where header files are installed for `--with-headers`.
-Specify the directory where GNU toolchain is installed for `--prefix`. (It will install libraries to `$prefix/arm-none-eabi/lib/psp2`)
+If you are not using devkitARM, set `PREFIX` with the path to GNU toolchain.
 ```shell-session
-cd psp2lib
-./autogen.sh --with-headers=$DEVKITARM/psp2/include --prefix=$DEVKITARM
+make -j8 PREFIX=/path/to/gnu
 ```
 
-###6. Run compile.sh for PSP2LIB
+###4. Run `make install`
 ```shell-session
-./compile.sh -j8
+make install -j8 PREFIX=/path/to/gnu
 ```
 
-###7. Run install.sh for PSP2LIB
-```shell-session
-./install.sh
-```
-###8. Set PATH environment variable
+###5. Set PATH environment variable
 Set PATH environment variable to enable the shell to find GNU toolchain and PSP2SDK toolchain.
 ```shell-session
 export PATH=$PATH:$DEVKITARM/bin:$DEVKITARM/psp2/bin
