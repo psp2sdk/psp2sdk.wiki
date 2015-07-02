@@ -54,23 +54,28 @@ sudo make install -j8
 If you are using devkitARM on Windows, this may be easier. Download, extract, input path. That's what you should do. However, currently builds for i686 and for OSX are not provided.
 
 ##Procedure
-###1. Download a nightly build of PSP2SDK.
+###1. Download packages
 You can download from [wololo.net](http://wololo.net/psp2sdk/?C=M;O=D) Choose `mingw32` if you are using Windows.
+Download each the latest files whose prefix is:
+```
+psp2-libs
+psp2-tools
+psp2-multilib
+psp2-libgcc
+```
 
 ###2. Extract the package of PSP2SDK.
-I extracted it to C:\devkitPro\devkitARM\psp2
+You must extract them to appropriate places. If you are using devkitARM, extract like this.
+```
+psp2-libs/lib -> $DEVKITARM/psp2/lib
+psp2-tools/bin -> $DEVKITARM/psp2/bin
+psp2-multilib/psp2 -> $DEVKITARM/arm-none-eabi/lib/psp2
+psp2-libgcc/psp2 -> $DEVKITARM/arm-none-eabi/lib/psp2
 
-###3. Download a nightly build of PSP2LIB.
-You can download from the same place. The build is independent of host architecture.
-
-###4. Extract the package of PSP2LIB.
-It should be extracted to the place where multilibs for GNU toolchain are installed.
-It's `C:\devkitPro\devkitARM\arm-none-eabi\lib\psp2` for devkitARM.
-
-###5. Download `psp2.specs.in`
+###3. Download `psp2.specs.in`
 Download `psp2.specs.in` from [here](https://github.com/psp2dev/psp2sdk/blob/master/src/start/psp2.specs.in).
 
-###6. Replace `@prefix@` in `psp2.specs.in`. and save it as `psp2.specs` in an appropriate directory.
+###4. Replace `@prefix@` in `psp2.specs.in`. and save it as `psp2.specs` in an appropriate directory.
 Open `psp2.specs.in` with a text editor. Programmers Notepad in devkitPro may be useful.
 You'll find these lines.
 ```
@@ -83,7 +88,7 @@ Replace @prefix like this. (use \\ instead of \\\\)
 C:\\devkitPro\\devkitARM\\psp2
 ```
 
-###7. Set PATH environment variable
+###5. Set PATH environment variable
 Set PATH environment variable to enable shell to find GNU toolchain and PSP2SDK toolchain.
 ```
 set PATH=%PATH%;C:\devkitPro\devkitARM\bin;C:\devkitPro\devkitARM\psp2\bin
