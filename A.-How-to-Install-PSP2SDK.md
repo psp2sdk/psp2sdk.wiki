@@ -71,6 +71,7 @@ psp2-libs/lib -> $DEVKITARM/psp2/lib
 psp2-tools/bin -> $DEVKITARM/psp2/bin
 psp2-multilib/psp2 -> $DEVKITARM/arm-none-eabi/lib/psp2
 psp2-libgcc/psp2 -> $DEVKITARM/arm-none-eabi/lib/psp2
+```
 
 ###3. Download `psp2.specs.in`
 Download `psp2.specs.in` from [here](https://github.com/psp2dev/psp2sdk/blob/master/src/start/psp2.specs.in).
