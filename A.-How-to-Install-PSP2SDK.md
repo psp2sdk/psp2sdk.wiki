@@ -18,7 +18,7 @@ You can download easily with Google repo.
 ```shell-session
 mkdir psp2sdk
 cd psp2sdk
-repo init -u https://github.com/psp2dev/manifest.git
+repo init -u https://github.com/psp2sdk/psp2sdk.git
 repo sync
 ```
 
@@ -74,7 +74,7 @@ psp2-libgcc/psp2 -> $DEVKITARM/arm-none-eabi/lib/psp2
 ```
 
 ###3. Download `psp2.specs.in`
-Download `psp2.specs.in` from [here](https://github.com/psp2dev/psp2sdk/blob/master/src/start/psp2.specs.in).
+Download `psp2.specs.in` from [here](https://github.com/psp2sdk/libs/blob/master/start/psp2.specs.in).
 
 ###4. Replace `@prefix@` in `psp2.specs.in`. and save it as `psp2.specs` in an appropriate directory.
 Open `psp2.specs.in` with a text editor. Programmers Notepad in devkitPro may be useful.
