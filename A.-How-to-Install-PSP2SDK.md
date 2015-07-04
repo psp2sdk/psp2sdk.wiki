@@ -84,7 +84,7 @@ You'll find these lines.
 *path:
 @prefix@
 ```
-Replace @prefix like this. (use \\ instead of \\\\)
+Replace @prefix like this. (use \\\\ instead of \\)
 ```
 *path:
 C:\\devkitPro\\devkitARM\\psp2
