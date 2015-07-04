@@ -3,7 +3,7 @@
 #Welcome to PSP2SDK wiki!
 
 ##Instructions
-[How to Install](https://github.com/psp2sdk/psp2sdk/wiki/A.How-to-install-PSP2SDK)
+[How to Install](https://github.com/psp2sdk/psp2sdk/wiki/A.-How-to-install-PSP2SDK)
 
 ##Internal Project Documentation
 [Code Style Guide - (Navigation on right)](https://github.com/psp2sdk/psp2sdk/wiki/0.-Coding-Style)
