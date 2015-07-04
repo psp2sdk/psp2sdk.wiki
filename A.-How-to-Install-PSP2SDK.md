@@ -67,6 +67,7 @@ psp2-libgcc
 ###2. Extract the package of PSP2SDK.
 You must extract them to appropriate places. If you are using devkitARM, extract like this.
 ```
+psp2-libs/include -> $DEVKITARM/psp2/include
 psp2-libs/lib -> $DEVKITARM/psp2/lib
 psp2-tools/bin -> $DEVKITARM/psp2/bin
 psp2-multilib/psp2 -> $DEVKITARM/arm-none-eabi/lib/psp2
