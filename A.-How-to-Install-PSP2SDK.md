@@ -89,6 +89,7 @@ Replace @prefix like this. (use \\ instead of \\\\)
 *path:
 C:\\devkitPro\\devkitARM\\psp2
 ```
+If you are using devkitARM, put it into `C:\devkitPro\devkitARM\arm-none-eabi\lib`.
 
 ###5. Set PATH environment variable
 Set PATH environment variable to enable shell to find GNU toolchain and PSP2SDK toolchain.
