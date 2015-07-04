@@ -22,6 +22,9 @@ repo init -u https://github.com/psp2sdk/psp2sdk.git
 repo sync
 ```
 
+###2. Preparations 
+If you are using MacOS X and clang then edit the `Makefile`. Search for `out/gcc/Makefile: gcc/configure out/gcc` and add `CXXFLAGS="-g -O2 -fbracket-depth=2048" CFLAGS_FOR_TARGET="-O2" CXXFLAGS_FOR_TARGET="-O2"` to the configure arguments.
+
 ###3. Run `make`
 Use `-j` option to shorten the time to compile. It enables compilation of several files in the same time.
 I use twice the number of the CPU's virtual threads. For example, my CPU has 2 cores and 4 threads with Hyper-Threading. So there are 8 virtual threads.
