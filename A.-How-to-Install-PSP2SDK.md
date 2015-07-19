@@ -12,6 +12,8 @@ software for PC, this is the easiest way. PSP2SDK is designed to make it easy to
 Google repo, GNU toolchain for PC / ARM, GNU make, GNU autotools, and (if you compile documents) doxygen.
 Those tools are useful even for developing other types of software.
 
+You also need libcrypto (OpenSSL) and libxml2-dev
+
 ##Procedure
 ###1. Download the source code.
 You can download easily with Google repo.
@@ -29,9 +31,9 @@ If you are using MacOS X and clang then edit the `Makefile`. Search for `out/gcc
 Use `-j` option to shorten the time to compile. It enables compilation of several files in the same time.
 I use twice the number of the CPU's virtual threads. For example, my CPU has 2 cores and 4 threads with Hyper-Threading. So there are 8 virtual threads.
 
-If you are not using devkitARM, set `PREFIX` with the path to GNU toolchain.
+If you are not using devkitARM, set `PREFIX` with the path to GNU toolchain. You may have to add CFLAGS to compile tools with libxml2
 ```shell-session
-make -j8 PREFIX=/path/to/gnu
+make -j8 CFLAGS=-I/usr/include/libxml2 PREFIX=/path/to/gnu
 ```
 
 ###4. Run `make install`
