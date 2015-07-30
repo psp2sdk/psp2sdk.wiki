@@ -22,6 +22,7 @@ mkdir psp2sdk
 cd psp2sdk
 repo init -u https://github.com/psp2sdk/psp2sdk.git
 repo sync
+./gcc/contrib/download_prerequisites
 ```
 
 ###2. Preparations 
