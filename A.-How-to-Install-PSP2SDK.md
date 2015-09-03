@@ -70,7 +70,7 @@ psp2-multilib
 psp2-libgcc
 ```
 
-###2. Extract the package of PSP2SDK.
+###2. Extract the package of PSP2SDK
 You must extract them to appropriate places. If you are using devkitARM, extract like this.
 ```
 psp2-libs/include -> $DEVKITARM/psp2/include
@@ -83,7 +83,7 @@ psp2-libgcc/psp2 -> $DEVKITARM/arm-none-eabi/lib/psp2
 ###3. Download `psp2.specs.in`
 Download `psp2.specs.in` from [here](https://github.com/psp2sdk/libs/blob/master/start/psp2.specs.in).
 
-###4. Replace `@prefix@` in `psp2.specs.in`. and save it as `psp2.specs` in an appropriate directory.
+###4. Replace `@prefix@` in `psp2.specs.in`. and save it as `psp2.specs` in an appropriate directory
 Open `psp2.specs.in` with a text editor. Programmers Notepad in devkitPro may be useful.
 You'll find these lines.
 ```
