@@ -20,7 +20,7 @@ You can download easily with Google repo.
 ```shell-session
 mkdir psp2sdk
 cd psp2sdk
-repo init -u https://github.com/psp2sdk/psp2sdk.git
+repo init -u https://github.com/psp2sdk/manifests.git
 repo sync
 ./gcc/contrib/download_prerequisites
 ```
