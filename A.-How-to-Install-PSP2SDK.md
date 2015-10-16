@@ -60,30 +60,25 @@ sudo make install -j8
 If you are using devkitARM on Windows, this may be easier. Download, extract, input path. That's what you should do. However, currently builds for i686 and for OSX are not provided.
 
 ##Procedure
-###1. Download packages
-You can download from [wololo.net](http://wololo.net/psp2sdk/?C=M;O=D) Choose `mingw32` if you are using Windows.
-Download each the latest files whose prefix is:
-```
-psp2-libs
-psp2-tools
-psp2-multilib
-psp2-libgcc
-```
+###1. Download builds
+You can download from GitHub (psp2sdk/psp2sdk).
+GitHub provides ZIP packages of repositories. Download from the following links.
 
-###2. Extract the package of PSP2SDK
-You must extract them to appropriate places. If you are using devkitARM, extract like this.
-```
-psp2-libs/include -> $DEVKITARM/psp2/include
-psp2-libs/lib -> $DEVKITARM/psp2/lib
-psp2-tools/bin -> $DEVKITARM/psp2/bin
-psp2-multilib/psp2 -> $DEVKITARM/arm-none-eabi/lib/psp2
-psp2-libgcc/psp2 -> $DEVKITARM/arm-none-eabi/lib/psp2
-```
+[all](https://github.com/psp2sdk/psp2sdk/archive/all.zip)
 
-###3. Download `psp2.specs.in`
+[amd64-pc-linux-gnu](https://github.com/psp2sdk/psp2sdk/archive/amd64-pc-linux-gnu.zip)
+
+[x86_64-w64-mingw32](https://github.com/psp2sdk/psp2sdk/archive/x86_64-w64-mingw32.zip)
+
+The branch name is the name of the environment which need the package.
+For example, if you are using 64 bit Windows, download and extract `all` and `x86_64-w64-mingw32`.
+
+You must put them to appropriate places. If you are using devkitARM, put them in `devkitARM` (`C:\devkitPro\devkitARM` on Windows) directory. Keep the directory structure.
+
+###2. Download `psp2.specs.in`
 Download `psp2.specs.in` from [here](https://github.com/psp2sdk/libs/blob/master/start/psp2.specs.in).
 
-###4. Replace `@prefix@` in `psp2.specs.in`. and save it as `psp2.specs` in an appropriate directory
+###3. Replace `@prefix@` in `psp2.specs.in`. and save it as `psp2.specs` in an appropriate directory
 Open `psp2.specs.in` with a text editor. Programmers Notepad in devkitPro may be useful.
 You'll find these lines.
 ```
@@ -97,7 +92,7 @@ C:\\devkitPro\\devkitARM\\psp2
 ```
 If you are using devkitARM, put it into `C:\devkitPro\devkitARM\arm-none-eabi\lib`.
 
-###5. Set PATH environment variable
+###4. Set PATH environment variable
 Set PATH environment variable to enable shell to find GNU toolchain and PSP2SDK toolchain.
 ```
 set PATH=%PATH%;C:\devkitPro\devkitARM\bin;C:\devkitPro\devkitARM\psp2\bin
