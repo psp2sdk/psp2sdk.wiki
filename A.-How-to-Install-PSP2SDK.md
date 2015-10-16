@@ -1,9 +1,9 @@
 Both of the source code and the nightly builds are available. You can choose one of them.
 
-Before installing PSP2SDK, you should install GNU toolchain for arm-none-eabi. It's included in
-[devkitARM](http://devkitpro.org/) and gnu-arm-embedded. I recommend using devkitARM because it's
+Before installing PSP2SDK, you should install _GNU_ toolchain for arm-none-eabi. It's included in
+_[devkitARM](http://devkitpro.org/)_ and _gnu-arm-embedded_. I recommend using devkitARM because it's
 updated frequently, but gnu-arm-embedded is easy to use for Ubuntu users because its repository includes
-the package. For example, [Travis CI](https://travis-ci.org/), which provides nightly builds, uses gnu-arm-embedded.
+the package.
 
 #Install with the source code
 If you have Linux (or maybe other UNIX-like OS like OSX) or you have an environment to develop open source
@@ -57,7 +57,7 @@ sudo make install -j8
 ```
 
 #Install nightly builds
-If you are using devkitARM on Windows, this may be easier. Download, extract, input path. That's what you should do. However, currently builds for i686 and for OSX are not provided.
+If you are using devkitARM on Windows, this may be easier. Download, put, input path. That's what you should do. However, currently builds for i686 and for OSX are not provided.
 
 ##Procedure
 ###1. Download builds
@@ -71,34 +71,34 @@ GitHub provides ZIP packages of repositories. Download from the following links.
 [x86_64-w64-mingw32](https://github.com/psp2sdk/psp2sdk/archive/x86_64-w64-mingw32.zip)
 
 The branch name is the name of the environment which need the package.
-For example, if you are using 64 bit Windows, download and extract `all` and `x86_64-w64-mingw32`.
+For example, if you use 64 bit Windows, download and extract both of `all` and `x86_64-w64-mingw32`.
 
-You must put them to appropriate places. If you are using devkitARM, put them in `devkitARM` (`C:\devkitPro\devkitARM` on Windows) directory. Keep the directory structure.
+You must put them to appropriate places. If you use devkitARM, put them in `devkitARM` (`C:\devkitPro\devkitARM` on Windows) directory. Keep the directory structure.
 
 ###2. Download `psp2.specs.in`
 Download `psp2.specs.in` from [here](https://github.com/psp2sdk/libs/blob/master/start/psp2.specs.in).
 
-###3. Replace `@prefix@` in `psp2.specs.in`. and save it as `psp2.specs` in an appropriate directory
+###3. Make `psp2.specs` with `psp2.specs.in`
 Open `psp2.specs.in` with a text editor. Programmers Notepad in devkitPro may be useful.
 You'll find these lines.
 ```
 *path:
 @prefix@
 ```
-Replace @prefix like this. (use \\\\ instead of \\)
+Replace `@prefix` like this. (use `\\` instead of `\`)
 ```
 *path:
 C:\\devkitPro\\devkitARM\\psp2
 ```
 If you are using devkitARM, put it into `C:\devkitPro\devkitARM\arm-none-eabi\lib`.
 
-###4. Set PATH environment variable
-Set PATH environment variable to enable shell to find GNU toolchain and PSP2SDK toolchain.
+###4. Set `PATH` environment variable
+Set `PATH` environment variable to enable shell to find GNU toolchain and PSP2SDK toolchain.
 ```
 set PATH=%PATH%;C:\devkitPro\devkitARM\bin;C:\devkitPro\devkitARM\psp2\bin
 ```
 
 #How to use it after installing
-There is an example which named vitahelloworld, written by xerpi and ported by 173210. Now you can build it only by typing `make`
+There is an example which named _vitahelloworld_, written by xerpi and ported by 173210. Now you can build it only by typing `make`
 
 [173210/psp2helloworld](https://github.com/173210/psp2helloworld)
